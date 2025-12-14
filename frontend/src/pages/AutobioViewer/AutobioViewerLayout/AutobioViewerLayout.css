@@ -10,7 +10,7 @@
     background-color: #f8f9fA;
     border-right: 1px solid #ddd;
     height: 100%;
-    /* 애니메이션 넣을까 말까 transition: width 0.3s ease;*/
+    transition: width 0.3s ease;
     min-width: 260px;
     overflow: hidden;
     display: flex;

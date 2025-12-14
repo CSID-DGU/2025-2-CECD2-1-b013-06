@@ -26,6 +26,11 @@ const ApiTest = () => {
 
     // 요청 버튼
     const handleSend = async () => {
+        if(!selectedFile) {
+            alert("파일을 먼저 업로드해주세요");
+            return;
+        }
+
         setResult(JSON.stringify(jsonData, null, 2)); // 임시
         console.log(jsonData);
 

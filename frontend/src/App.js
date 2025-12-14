@@ -5,6 +5,7 @@ import ApiTest from "./pages/ApiTest/ApiTest";
 import SearchCard from "./components/common/SearchCard/SearchCard";
 import AutobioViewer from "./pages/AutobioViewer/AutobioViewer";
 import AutobioViewerLayout from "./pages/AutobioViewer/AutobioViewerLayout/AutobioViewerLayout";
+import Timeline from "./pages/AutobioViewer/AutobioTimeline/TimelineLayout";
 
 function App() {
   return (
@@ -13,7 +14,8 @@ function App() {
         <Route path="/" element={<ApiTest />} />
         <Route path="/search" element={<SearchCard />} />
         <Route path="/view" element={<AutobioViewer />} />
-        <Route path="/sidebar" element={<AutobioViewerLayout />} />
+        <Route path="/viewer" element={<AutobioViewerLayout />} />
+        <Route path="/timeline" element={<Timeline />} />
       </Routes>
     </Router>
   );

@@ -1,0 +1,362 @@
+.body {
+    background: #f9f9f9;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.desktop-container {
+    width: 100%;
+    max-width: 1200px;
+    height: 85vh;
+    min-height: 700px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eee;
+}
+
+/* 상단 헤더 스타일 */
+.header {
+    background: #f5f7fa;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.title-group {
+    text-align: left;
+}
+
+.title {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.subtitle {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+    margin-top: 5px;
+    font-weight: 300;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    background: white;
+    color: #555;
+    border: 1px solid #ddd;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background: #f0f5ff;
+    border-color: #d0e0ff;
+    color: #3a6fd6;
+}
+
+/* 메인 컨텐츠 영역 */
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* 좌측 사이드바 */
+.sidebar {
+    width: 220px;
+    background: #fafafa;
+    border-right: 1px solid #eee;
+    padding: 25px 15px;
+    overflow-y: auto;
+}
+
+.decade-list {
+    list-style: none;
+}
+
+.decade-item {
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 400;
+    color: #555;
+    font-size: 0.95rem;
+    border-left: 3px solid transparent;
+}
+
+.decade-item:hover {
+    background: #f0f5ff;
+    color: #3a6fd6;
+}
+
+.decade-item.active {
+    background: #f0f5ff;
+    color: #3a6fd6;
+    border-left: 3px solid #3a6fd6;
+    font-weight: 500;
+}
+
+/* 연대기 메인 영역 */
+.timeline-container {
+    flex: 1;
+    padding: 25px 35px;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.current-year {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.search-box {
+    display: flex;
+    gap: 8px;
+}
+
+.search-box input {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 250px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+    border-color: #a0c0ff;
+    box-shadow: 0 0 0 2px rgba(58, 111, 214, 0.1);
+}
+
+.search-btn {
+    background: #f0f5ff;
+    color: #3a6fd6;
+    border: 1px solid #ddd;
+    width: 38px;
+    height: 38px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.search-btn:hover {
+    background: #e0ebff;
+    border-color: #a0c0ff;
+}
+
+/* 타임라인 스타일 */
+.timeline {
+    position: relative;
+    flex: 1;
+}
+
+/* 중앙 라인 */
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #e0ebff;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+}
+
+.event {
+    position: relative;
+    margin-bottom: 40px;
+    width: calc(50% - 40px);
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    transition: all 0.2s ease;
+    border: 1px solid #eee;
+}
+
+.event:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border-color: #e0ebff;
+}
+
+.event-left {
+    left: 0;
+    border-left: 3px solid #e0ebff;
+}
+
+.event-right {
+    left: calc(50% + 40px);
+    border-right: 3px solid #e0ebff;
+}
+
+/* 원형 마커 */
+.event::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #e0ebff;
+    border: 4px solid white;
+    border-radius: 50%;
+    top: 28px;
+    z-index: 2;
+    box-shadow: 0 0 0 1px #d0e0ff;
+}
+
+.event-left::before {
+    right: -42px;
+}
+
+.event-right::before {
+    left: -42px;
+}
+
+.year {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #3a6fd6;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #eee;
+}
+
+.content {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+.keyword {
+    background-color: #f0f5ff;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: 500;
+    color: #3a6fd6;
+    display: inline-block;
+    margin: 2px 1px;
+    font-size: 0.9rem;
+    border: 1px solid #e0ebff;
+}
+
+.image-placeholder {
+    height: 160px;
+    background: #f8faff;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #a0c0ff;
+    font-style: italic;
+    font-size: 0.9rem;
+    border: 1px dashed #e0ebff;
+    position: relative;
+    margin-top: 15px;
+}
+
+/* 하단 풋터 */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #fafafa;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    border-top: 1px solid #eee;
+}
+
+/* 반응형 */
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .event {
+        width: calc(50% - 30px);
+    }
+
+    .event-left::before {
+        right: -36px;
+    }
+
+    .event-right::before {
+        left: -36px;
+    }
+}
+
+/* 애니메이션 효과 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.event {
+    animation: fadeIn 0.4s ease-out forwards;
+    opacity: 0;
+}
+
+.event:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.event:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.event:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.event:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.event:nth-child(5) {
+    animation-delay: 0.5s;
+}
